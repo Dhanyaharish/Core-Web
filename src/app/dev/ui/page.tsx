@@ -305,8 +305,8 @@ const singleDemoAnnouncement: Announcement[] = [
     { type: "instagram", url: "https://instagram.com/core.vcet" },
     { type: "twitter", url: "https://x.com/core_vcet" },
     { type: "youtube", url: "https://youtube.com/@core-vcet" },
-    { type: "website", url: "https://vcetputtur.ac.in" },
-    { type: "email", url: "core@vcetputtur.ac.in" },
+    { type: "website", url: "https://corevcet.wixsite.com/core" },
+    { type: "email", url: "core.vcet+vcet+queriesfromweb@gmail.com" },
   ];
 
   const socialLinksWithInvalid: SocialLinkItem[] = [
