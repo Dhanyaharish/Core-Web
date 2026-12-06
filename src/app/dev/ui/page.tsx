@@ -829,7 +829,7 @@ export default function UIShowcasePage() {
             <h3 className="text-sm font-medium text-fg3">Broken URL</h3>
             <PhotoSlot
               aspect="16:9"
-              src="https://example.com/non-existent-photo-404.jpg"
+              src="https://images.unsplash.com/photo-non-existent-404-test"
               alt="Event recap"
               placeholder="Photo here: event recap"
             />
