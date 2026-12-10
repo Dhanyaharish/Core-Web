@@ -169,9 +169,19 @@ h6 {
   filter: grayscale(0);
 }
 
+.gallery-photo-slot {
+  transition: filter 250ms ease;
+}
+
+.gallery-photo-trigger:hover .gallery-photo-slot,
+.gallery-photo-trigger:focus-visible .gallery-photo-slot {
+  filter: grayscale(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .core-photo,
-  .photo-slot {
+  .photo-slot,
+  .gallery-photo-slot {
     transition: none;
   }
 }

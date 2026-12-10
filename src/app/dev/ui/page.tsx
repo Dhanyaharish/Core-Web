@@ -75,6 +75,8 @@ import { ProjectRowSection } from "./sections/ProjectRowSection";
 import { ProjectTabsSection } from "./sections/ProjectTabsSection";
 import PillarGridSection from "./sections/PillarGridSection";
 import MilestoneTimelineSection from "./sections/MilestoneTimelineSection";
+import { GalleryGridSection } from "./sections/GalleryGridSection";
+import { LightboxSection } from "./sections/LightboxSection";
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
@@ -1080,6 +1082,8 @@ export default function UIShowcasePage() {
       <ProjectRowSection />
       <ProjectTabsSection />
       <PeopleFiltersSection />
+      <GalleryGridSection />
+      <LightboxSection />
     </div>
   );
 }

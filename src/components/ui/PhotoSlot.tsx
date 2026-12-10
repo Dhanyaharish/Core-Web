@@ -66,6 +66,7 @@ export function PhotoSlot({
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"
         priority={priority}
+        loading={priority ? "eager" : "lazy"}
         className="object-cover"
         onError={() => setHasError(true)}
       />

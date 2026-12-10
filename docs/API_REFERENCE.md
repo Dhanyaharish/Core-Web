@@ -357,16 +357,24 @@ Lists verified public club achievements (`verified: true`) ordered by `date` des
   Each item includes: `id`, `title`, `slug`, `description`, `proofUrl`, `issuer`, `date`, `createdAt`, `members` (`[{ role, id, username, displayName, avatarUrl, department, batchYear }]`).
 
 ### `GET /api/gallery`
-Lists public `Album` records ordered by `createdAt` desc, including linked event and nested `Media` items.
+Lists public `Album` records ordered by date/creation time descending.
 - **Auth:** Public
 - **Query Parameters:**
   | Param | Type | Default | Description |
   | :--- | :--- | :--- | :--- |
-  | `eventId` | `string` | — | Filter albums linked to a specific `Event.id` |
-  | `page` | `number` | `1` | Integer `>= 1` |
+  | `eventSlug` | `string` | — | Filter albums linked to an event slug |
+  | `category` | `string` | — | Filter albums by category |
+  | `cursor` | `string` | — | Album ID cursor for the next page |
   | `limit` | `number` | `12` | Integer `1..50` |
-- **Response (`200`):** `{ ok: true, data: { items: [...], pagination: {...} } }`
-  Each item includes: `id`, `title`, `slug`, `description`, `coverUrl`, `createdAt`, `event` (`{ id, title, slug } | null`), `media` (`[{ id, title, url, type, createdAt }]`).
+- **Response (`200`):** `{ ok: true, data: { items: [...], pagination: { limit, hasMore, nextCursor } } }`
+  Each album item includes: `id`, `title`, `date`, `coverUrl`, `category`, `photoCount`, and optional `event` (`{ slug, title }`).
+
+### `GET /api/gallery/[albumId]`
+Gets one published album and its published media.
+- **Auth:** Public
+- **Response (`200`):** `{ ok: true, data: { id, title, date, coverUrl, description, event?, media } }`
+  Each media item includes: `id`, `url`, `thumbnailUrl`, `caption`, `altText`, and `type`.
+- **Errors:** `404 NOT_FOUND` when the album is missing or unpublished.
 
 ---
 
